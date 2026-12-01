@@ -501,37 +501,43 @@ class VaultDashboard(private val masterKey: String) : JFrame("VaultX Pro — AES
         tableCard.layout = BorderLayout(0, 14)
         tableCard.border = EmptyBorder(20, 22, 20, 22)
 
-        // Table Header Bar
-        val tableTopBar = JPanel(BorderLayout())
+                // Table Header Bar
+        val tableTopBar = JPanel()
+        tableTopBar.layout = BoxLayout(tableTopBar, BoxLayout.X_AXIS)
         tableTopBar.isOpaque = false
 
         val tableTitle = JLabel("Stored Credentials", VectorIcon(IconType.KEY, 18, Theme.PRIMARY), SwingConstants.LEFT)
-        tableTitle.font = FontManager.bold(16f)
+        tableTitle.font = FontManager.bold(15.5f)
         tableTitle.foreground = Theme.TEXT_WHITE
-        tableTitle.iconTextGap = 10
+        tableTitle.iconTextGap = 8
 
-        val actionButtons = JPanel(FlowLayout(FlowLayout.RIGHT, 10, 0))
+        val actionButtons = JPanel(FlowLayout(FlowLayout.RIGHT, 8, 0))
         actionButtons.isOpaque = false
 
-        val toggleEyeBtn = ModernButton("Show / Hide", IconType.EYE, Theme.BG_INPUT, Theme.BG_HOVER, Theme.TEXT_WHITE)
+        val toggleEyeBtn = ModernButton("Show", IconType.EYE, Theme.BG_INPUT, Theme.BG_HOVER, Theme.TEXT_WHITE)
+        toggleEyeBtn.border = EmptyBorder(8, 14, 8, 14)
         toggleEyeBtn.addActionListener {
             showPasswords = !showPasswords
+            toggleEyeBtn.text = if (showPasswords) "Hide" else "Show"
             filterTable(searchField.text.trim())
             setStatus(if (showPasswords) "Passwords visible on screen" else "Passwords masked for privacy", Theme.TEXT_MUTED)
         }
 
-        val copyBtn = ModernButton("Copy Key", IconType.COPY, Theme.SUCCESS, Theme.SUCCESS_HOVER, Theme.BG_ROOT)
+        val copyBtn = ModernButton("Copy", IconType.COPY, Theme.SUCCESS, Theme.SUCCESS_HOVER, Theme.BG_ROOT)
+        copyBtn.border = EmptyBorder(8, 14, 8, 14)
         copyBtn.addActionListener { copySelectedPassword() }
 
         val deleteBtn = ModernButton("Delete", IconType.TRASH, Theme.DANGER, Theme.DANGER_HOVER, Color.WHITE)
+        deleteBtn.border = EmptyBorder(8, 14, 8, 14)
         deleteBtn.addActionListener { deleteSelectedAccount() }
 
         actionButtons.add(toggleEyeBtn)
         actionButtons.add(copyBtn)
         actionButtons.add(deleteBtn)
 
-        tableTopBar.add(tableTitle, BorderLayout.WEST)
-        tableTopBar.add(actionButtons, BorderLayout.EAST)
+        tableTopBar.add(tableTitle)
+        tableTopBar.add(Box.createHorizontalGlue()) // Beech mein proper space rakhega
+        tableTopBar.add(actionButtons)
         tableCard.add(tableTopBar, BorderLayout.NORTH)
 
         // Custom Styled JTable
