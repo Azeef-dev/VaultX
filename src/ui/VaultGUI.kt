@@ -20,7 +20,6 @@ import javax.swing.border.EmptyBorder
 import javax.swing.table.DefaultTableCellRenderer
 import javax.swing.table.DefaultTableModel
 
-// ================= VIP COLOR PALETTE (SaaS Dark Slate & Indigo) =================
 object Theme {
     val BG_ROOT = Color(15, 17, 26)         // Deepest Background
     val BG_CARD = Color(23, 25, 38)         // Card / Panel Background
@@ -40,7 +39,7 @@ object Theme {
     val TEXT_MUTED = Color(148, 163, 184)
 }
 
-// ================= POPPINS FONT AUTO-LOADER =================
+//  POPPINS FONT AUTO-LOADER 
 object FontManager {
     private var poppinsRegular: Font? = null
     private var poppinsBold: Font? = null
@@ -77,7 +76,7 @@ object FontManager {
     fun mono(size: Int): Font = Font("Consolas", Font.PLAIN, size)
 }
 
-// ================= PURE VECTOR ICON ENGINE (NO EMOJIS) =================
+//  PURE VECTOR ICON ENGINE (NO EMOJIS) 
 enum class IconType { SHIELD, LOCK, KEY, BOLT, PLUS, COPY, TRASH, EYE, SEARCH }
 
 class VectorIcon(private val type: IconType, private val size: Int = 18, private val color: Color = Color.WHITE) : Icon {
@@ -170,7 +169,7 @@ class VectorIcon(private val type: IconType, private val size: Int = 18, private
     }
 }
 
-// ================= CUSTOM ROUNDED UI COMPONENTS =================
+//  CUSTOM ROUNDED UI COMPONENTS 
 class RoundedPanel(private val radius: Int = 18, private val bgColor: Color = Theme.BG_CARD, private val borderColor: Color? = Theme.BORDER) : JPanel() {
     init { isOpaque = false }
     override fun paintComponent(g: Graphics) {
@@ -284,7 +283,7 @@ class ModernPasswordField : JPasswordField() {
     }
 }
 
-// ================= 1. VIP LOGIN WINDOW =================
+//  1. LOGIN WINDOW 
 class LoginWindow : JFrame("VaultX - Security Authentication") {
     init {
         defaultCloseOperation = EXIT_ON_CLOSE
@@ -347,7 +346,7 @@ class LoginWindow : JFrame("VaultX - Security Authentication") {
     }
 }
 
-// ================= 2. VIP DASHBOARD WINDOW =================
+//  2. DASHBOARD WINDOW 
 class VaultDashboard(private val masterKey: String) : JFrame("VaultX Pro — AES-256 Password Manager") {
     private val storage = StorageManager()
     private var showPasswords = false
@@ -375,7 +374,7 @@ class VaultDashboard(private val masterKey: String) : JFrame("VaultX Pro — AES
         root.background = Theme.BG_ROOT
         root.border = EmptyBorder(22, 26, 18, 26)
 
-        // ---------------- TOP NAVIGATION BAR ----------------
+        //  TOP NAVIGATION BAR 
         val topBar = RoundedPanel(16, Theme.BG_CARD, Theme.BORDER)
         topBar.layout = BorderLayout(15, 0)
         topBar.border = EmptyBorder(14, 20, 14, 20)
@@ -426,7 +425,7 @@ class VaultDashboard(private val masterKey: String) : JFrame("VaultX Pro — AES
         topBar.add(rightNav, BorderLayout.EAST)
         root.add(topBar, BorderLayout.NORTH)
 
-        // ---------------- LEFT PANEL (ADD CREDENTIAL CARD) ----------------
+        //  LEFT PANEL (ADD CREDENTIAL CARD) 
         val formCard = RoundedPanel(18, Theme.BG_CARD, Theme.BORDER)
         formCard.layout = BoxLayout(formCard, BoxLayout.Y_AXIS)
         formCard.border = EmptyBorder(24, 24, 24, 24)
@@ -496,12 +495,12 @@ class VaultDashboard(private val masterKey: String) : JFrame("VaultX Pro — AES
 
         root.add(formCard, BorderLayout.WEST)
 
-        // ---------------- RIGHT PANEL (VAULT TABLE CARD) ----------------
+        //  RIGHT PANEL (VAULT TABLE CARD) 
         val tableCard = RoundedPanel(18, Theme.BG_CARD, Theme.BORDER)
         tableCard.layout = BorderLayout(0, 14)
         tableCard.border = EmptyBorder(20, 22, 20, 22)
 
-                // Table Header Bar
+        // Table Header Bar
         val tableTopBar = JPanel()
         tableTopBar.layout = BoxLayout(tableTopBar, BoxLayout.X_AXIS)
         tableTopBar.isOpaque = false
